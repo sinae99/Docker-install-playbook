@@ -1,5 +1,4 @@
 ---
+# No Galaxy roles required; install uses official get.docker.com script.
 collections: []
-
-roles:
-  - name: geerlingguy.docker
+roles: []

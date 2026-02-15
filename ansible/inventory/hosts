@@ -2,8 +2,8 @@
 # Update this file if you add or remove hosts in ips.txt.
 
 [docker_hosts]
-192.168.10.1
-192.168.10.5
+192.168.10.9
+192.168.10.13
 192.168.10.6
 
 [docker_hosts:vars]

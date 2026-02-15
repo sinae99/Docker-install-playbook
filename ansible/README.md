@@ -1,6 +1,6 @@
 # Ansible Docker installation
 
-This folder contains everything needed to install Docker (CE + Compose) on the hosts listed in `inventory/hosts`, using the [geerlingguy.docker](https://galaxy.ansible.com/geerlingguy/docker) role.
+This folder installs Docker CE on the hosts in `inventory/hosts` using the **official install script** from [get.docker.com](https://get.docker.com) (same as `curl -fsSL https://get.docker.com | sh`).
 
 ## Prerequisites
 
@@ -8,25 +8,16 @@ This folder contains everything needed to install Docker (CE + Compose) on the h
 - SSH access from gateway to all target hosts as `ubuntu` (or set `ansible_user` in the inventory).
 - If you use an SSH key, uncomment and set `ansible_ssh_private_key_file` in `inventory/hosts`.
 
-## One-time setup
-
-Install the required role:
-
-```bash
-cd ansible
-ansible-galaxy install -r requirements.yml
-```
-
 ## Run the playbook
 
-From the **ansible** directory:
+No Galaxy roles needed. From the **ansible** directory:
 
 ```bash
 cd ansible
 ansible-playbook install-docker.yml
 ```
 
-Check which hosts will be targeted (no changes applied):
+Check connectivity first (no changes applied):
 
 ```bash
 ansible docker_hosts -m ping
@@ -38,6 +29,5 @@ Hosts are in `inventory/hosts` (same IPs as in project `ips.txt`). Edit that fil
 
 ## What gets installed
 
-- Docker CE (engine, CLI)
-- Docker Compose (plugin)
-- The user you run Ansible as is added to the `docker` group so they can run `docker` without `sudo` (after re-login or `newgrp docker`).
+- Docker CE (engine, CLI, containerd) via the official script.
+- The user you run Ansible as is added to the `docker` group (use `newgrp docker` or re-login to run `docker` without `sudo`).
