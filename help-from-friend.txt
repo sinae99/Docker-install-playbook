@@ -1,0 +1,44 @@
+- name: Install Docker on Ubuntu
+  hosts: all
+  roles:
+    - role: geerlingguy.docker
+      become: yes
+      docker_install_compose: true
+
+  tasks:
+   - name: Add Docker group
+     group:
+      name: docker
+      state: present
+
+   - name: Add {{ ansible_user_id }} user into docker group
+     become: yes
+     user:
+      name: "{{ ansible_user_id }}"
+      groups: docker 
+      append: yes
+
+
+
+ansible-galaxy install -r requirements.yaml
+
+      # Install a role from the Ansible Galaxy
+- src: geerlingguy.ansible
+- src: geerlingguy.docker
+- src: hifis.netplan
+- src: geerlingguy.nodejs
+
+
+---
+- name: Set shecan DNS
+  hosts: all
+  roles:
+    - role: hifis.netplan
+      become: yes
+      netplan_ethernets:
+        - interface_name: 'ens33'
+          dhcp4: true
+          nameservers:
+            addresses:
+              - '87.107.110.109'
+              - '87.107.110.110'

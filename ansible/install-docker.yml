@@ -1,0 +1,13 @@
+---
+# Install Docker CE and Docker Compose on Ubuntu hosts.
+# Run from gateway: ansible-playbook install-docker.yml
+
+- name: Install Docker on Ubuntu
+  hosts: docker_hosts
+  become: true
+  vars:
+    docker_install_compose: true
+    docker_users:
+      - "{{ ansible_user_id }}"
+  roles:
+    - role: geerlingguy.docker
