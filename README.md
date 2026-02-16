@@ -1,8 +1,8 @@
-# Ansible - Docker installation
+# Docker installation via Ansible
 
 installs Docker CE on the hosts in `inventory/hosts` using the **official install script** from [get.docker.com](https://get.docker.com)
 
-## Prerequisites
+## requisites
 
 - SSH access from gateway to all target hosts as `ubuntu` (or set `ansible_user` in the inventory).
 - If you use an SSH key, uncomment and set `ansible_ssh_private_key_file` in `inventory/hosts`.
