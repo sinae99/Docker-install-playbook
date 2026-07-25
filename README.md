@@ -25,3 +25,9 @@ ansible docker_hosts -m ping
 ## Inventory
 
 Hosts are in `inventory/hosts`. Edit that file to add/remove hosts or change `ansible_user` / SSH key.
+
+## After script
+
+```
+sudo usermod -aG docker $USER
+```
